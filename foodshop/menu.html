@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เมนู</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body onload="loadCategory()">
+
+<header>
+    <h1>เมนูอาหาร</h1>
+</header>
+
+<div class="container">
+    <div id="menu"></div>
+    <br>
+    <a href="cart.html">🛒 ไปที่ตะกร้า</a>
+</div>
+
+<script>
+function loadCategory(){
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    showMenu(category, false);
+}
+</script>
+
+</body>
+</html>

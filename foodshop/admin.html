@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body onload="initAdmin()">
+
+<header>
+    <h1>ระบบผู้ดูแล</h1>
+</header>
+
+<!-- กล่องล็อกอิน -->
+<div class="container" id="loginBox">
+    <h3>กรอกรหัสผ่าน</h3>
+    <input type="password" id="adminPass" placeholder="รหัสผ่าน">
+    <button onclick="login()">เข้าสู่ระบบ</button>
+</div>
+
+<!-- แผงควบคุม -->
+<div class="container" id="adminPanel" style="display:none;">
+
+    <h2>เพิ่มเมนู</h2>
+    <input type="text" id="foodName" placeholder="ชื่อเมนู">
+    <input type="number" id="foodPrice" placeholder="ราคา">
+    <input type="text" id="foodImage" placeholder="ลิงก์รูปภาพ (URL)">
+    <select id="foodCategory">
+        <option value="food">อาหาร</option>
+        <option value="drink">เครื่องดื่ม</option>
+    </select>
+    <button onclick="addFood()">เพิ่มเมนู</button>
+
+    <hr>
+
+    <h2>จัดการเมนู</h2>
+    <div id="menu"></div>
+
+    <br>
+    <button onclick="logout()">ออกจากระบบ</button>
+
+</div>
+
+<script>
+function initAdmin() {
+    if (localStorage.getItem("adminLogin") === "true") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        showMenu(null, true);   // 👈 สำคัญมาก ต้องเป็น null,true
+    }
+}
+
+function login() {
+    const pass = document.getElementById("adminPass").value;
+
+    if (pass === "1234") {
+        localStorage.setItem("adminLogin", "true");
+        location.reload();
+    } else {
+        alert("รหัสผ่านไม่ถูกต้อง");
+    }
+}
+
+function logout() {
+    localStorage.removeItem("adminLogin");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
